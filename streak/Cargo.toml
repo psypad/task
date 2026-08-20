@@ -1,0 +1,31 @@
+[workspace]
+resolver = "2"
+members = ["crates/streak-core", "src-tauri"]
+# src-tauri needs webkit2gtk/gtk3 dev libs to compile on Linux; keep it out of the
+# default build so `cargo test`/`cargo build` work on machines without them.
+default-members = ["crates/streak-core"]
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.85"
+version = "0.1.0"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", features = ["serde"] }
+thiserror = "2"
+rusqlite = { version = "0.32", features = ["bundled"] }
+
+[workspace.lints.rust]
+unsafe_code = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+# Internal app crate: exhaustive `# Errors`/`# Panics` sections and #[must_use]
+# on every accessor add noise, not safety. Deliberate allows, not oversights.
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+must_use_candidate = "allow"
+doc_markdown = "allow"
